@@ -1,4 +1,4 @@
-**CPU Package temperature with `sensors`**
+#### CPU Package temperature with `sensors`
 
 ```
 { 
@@ -8,7 +8,9 @@
   done 
 } | wesplot -t "CPU package temp" -u "°C" -m 20 -M 120
 ```
-**All core frequency plots** (shows off `awk` merging multiple lines into a single line)
+
+#### All core frequency plots** (shows off `awk` merging multiple lines into a single line)
+
 ```
 { 
   while true; do 
