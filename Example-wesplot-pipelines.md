@@ -9,15 +9,17 @@
 } | wesplot -t "CPU package temp" -u "°C" -m 20 -M 120
 ```
 
-#### All core frequency plots (shows off `awk` merging multiple lines into a single line)
+#### All core frequency plots 
+
+This also shows off `awk` merging multiple lines into a single line. Need to modify this (the number 16 and the `-c` flags) for the number of CPUs you have.
 
 ```
 { 
   while true; do 
-    cat /proc/cpuinfo | \ 
-      grep "MHz" | \
-      awk -F: '{ print $2 }' | \
-      awk '{line=line " " $0} NR%16==0{print substr(line,2); line=""; fflush(); }'
+    cat /proc/cpuinfo \
+      | grep "MHz" \
+      | awk -F: '{ print $2 }' \
+      | awk '{line=line " " $0} NR%16==0{print substr(line,2); line=""; fflush(); }'
     sleep 1
   done 
 } | wesplot -t "CPU Freq" -c CPU0 -c CPU1 -c CPU2 -c CPU3 -c CPU4 -c CPU5 -c CPU6 -c CPU7 -c CPU8 -c CPU9 -c CPU10 -c CPU11 -c CPU12 -c CPU13 -c CPU14 -c CPU15 -u MHz
