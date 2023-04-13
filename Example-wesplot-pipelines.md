@@ -1,0 +1,2 @@
+- **CPU Package temperature with `sensors`**
+  - `{ while true; do sensors | grep -oP 'Package.*?\+\K[0-9.]+'; sleep 1; done } | wesplot -t "CPU package temp" -u "°C" -m 20 -M 120`
