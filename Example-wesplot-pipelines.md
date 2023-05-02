@@ -24,3 +24,26 @@ This also shows off `awk` merging multiple lines into a single line. Need to mod
   done 
 } | wesplot -t "CPU Freq" -c CPU0 -c CPU1 -c CPU2 -c CPU3 -c CPU4 -c CPU5 -c CPU6 -c CPU7 -c CPU8 -c CPU9 -c CPU10 -c CPU11 -c CPU12 -c CPU13 -c CPU14 -c CPU15 -u MHz
 ```
+
+#### Memory and swap plots via `free`
+
+Confirm that the output of `free -m` is the following where the memory usage in MB is on the 3rd column of the 2nd line and swap usage in MB is the 3rd column of the 3rd line.
+
+```
+               total        used        free      shared  buff/cache   available
+Mem:           31815       13002         972        3023       17840       15334
+Swap:          10239         610        9629
+```
+
+Then:
+
+```
+max_memory=32000
+{
+  while true; do
+    free -m \
+      | awk 'NR==2{ line=line " " $3 } NR==3{ line=line " " $3; print(line); fflush(); }'
+    sleep 2
+  done;
+} | wesplot -t "Memory usage" -u "MB" -c "Memory" -c "Swap" -m 0 -M $max_memory
+```
