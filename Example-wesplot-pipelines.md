@@ -31,6 +31,13 @@ max_memory=32000
 } | wesplot -t "Memory usage" -u "MB" -c "Memory" -c "Swap" -m 0 -M $max_memory
 ```
 
+### Ping latency to 1.1.1.1
+
+```
+ip=1.1.1.1
+ping $ip | sed -u 's/^.*time=//g; s/ ms//g' | wesplot -t "Ping to ${ip}" -u "ms"
+```
+
 ### CPU Package temperature with `sensors`
 
 ```
