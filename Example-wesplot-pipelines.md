@@ -41,6 +41,14 @@ iostat -x 1 | \
   wesplot -t "${device} usage" -c "Read KB/s" -c "Write KB/s" -c "Discard KB/s" -u "KB/s"
 ```
 
+### Network throughput
+
+```
+S_TIME_FORMAT=ISO sar -n DEV 1 | \
+  gawk '$2 == "eth0" { print $5/125, $6/125; fflush(); }' | \
+  wesplot -t "Network throughput" -u "Mbit/s" -c "Download" -c "Upload"
+```
+
 ### Ping latency to 1.1.1.1
 
 ```
