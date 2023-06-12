@@ -31,6 +31,16 @@ max_memory=32000
 } | wesplot -t "Memory usage" -u "MB" -c "Memory" -c "Swap" -m 0 -M $max_memory
 ```
 
+### Disk read/write usage
+
+```
+device=nvme0n1
+iostat -x 1 | \
+  grep --line-buffered $device | \
+  gawk '{ print $3, $9, $15; fflush(); }' | \
+  wesplot -t "${device} usage" -c "Read KB/s" -c "Write KB/s" -c "Discard KB/s" -u "KB/s"
+```
+
 ### Ping latency to 1.1.1.1
 
 ```
