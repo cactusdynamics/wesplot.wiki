@@ -1,10 +1,10 @@
 ### All-core CPU usage via `sar`
 
-You need to first install `sar`, which is available via `apt install sysstat` on Debian/Ubuntu. Then:
+You need to first install `sar`, which is available via `apt install sysstat` on Debian/Ubuntu. You also need GNU awk (with the package `gawk`) Then:
 
 ```
 S_TIME_FORMAT=ISO sar 1 | \
-  awk '{ if ($NF ~ /^[0-9]+[.]?[0-9]*$/) print 100-$NF; fflush(); }' | \
+  gawk '{ if ($NF ~ /^[0-9]+[.]?[0-9]*$/) print 100-$NF; fflush(); }' | \
   wesplot -t "CPU Utilization" -c "CPU%" -m 0 -M 100
 ```
 
@@ -25,7 +25,7 @@ max_memory=32000
 {
   while true; do
     free -m \
-      | awk 'NR==2{ line=line " " $3 } NR==3{ line=line " " $3; print(line); fflush(); }'
+      | gawk 'NR==2{ line=line " " $3 } NR==3{ line=line " " $3; print(line); fflush(); }'
     sleep 2
   done;
 } | wesplot -t "Memory usage" -u "MB" -c "Memory" -c "Swap" -m 0 -M $max_memory
@@ -44,15 +44,15 @@ max_memory=32000
 
 ### All core frequency plots 
 
-This also shows off `awk` merging multiple lines into a single line. Need to modify this (the number 16 and the `-c` flags) for the number of CPUs you have.
+This also shows off `gawk` merging multiple lines into a single line. Need to modify this (the number 16 and the `-c` flags) for the number of CPUs you have.
 
 ```
 { 
   while true; do 
     cat /proc/cpuinfo \
       | grep "MHz" \
-      | awk -F: '{ print $2 }' \
-      | awk '{line=line " " $0} NR%16==0{print substr(line,2); line=""; fflush(); }'
+      | gawk -F: '{ print $2 }' \
+      | gawk '{line=line " " $0} NR%16==0{print substr(line,2); line=""; fflush(); }'
     sleep 1
   done 
 } | wesplot -t "CPU Freq" -c CPU0 -c CPU1 -c CPU2 -c CPU3 -c CPU4 -c CPU5 -c CPU6 -c CPU7 -c CPU8 -c CPU9 -c CPU10 -c CPU11 -c CPU12 -c CPU13 -c CPU14 -c CPU15 -u MHz
