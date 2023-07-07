@@ -49,6 +49,32 @@ S_TIME_FORMAT=ISO sar -n DEV 1 | \
   wesplot -t "Network throughput" -u "Mbit/s" -c "Download" -c "Upload"
 ```
 
+### Current laptop battery capacity
+
+```
+{
+  while true; do
+    cat /sys/class/power_supply/BAT0/capacity
+    sleep 30
+  done
+} | wesplot -t "Battery" -u "%" -m 0 -M 100
+```
+
+### Current estimated laptop power consumption
+
+```
+{
+  while true; do
+    local current=$(cat /sys/class/power_supply/BAT0/current_now)
+    local voltage=$(cat /sys/class/power_supply/BAT0/voltage_now)
+    local power=$(bc <<< "scale=2; $current * $voltage / 1000000000000.0")
+    echo $power
+    sleep 3
+  done
+} | wesplot -t "Power usage" -u "W" -m 0
+
+```
+
 ### Ping latency to 1.1.1.1
 
 ```
