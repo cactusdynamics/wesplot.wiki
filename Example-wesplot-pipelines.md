@@ -65,10 +65,16 @@ S_TIME_FORMAT=ISO sar -n DEV 1 | \
 ```
 {
   while true; do
-    local current=$(cat /sys/class/power_supply/BAT0/current_now)
-    local voltage=$(cat /sys/class/power_supply/BAT0/voltage_now)
-    local power=$(bc <<< "scale=2; $current * $voltage / 1000000000000.0")
-    echo $power
+    if [ -f /sys/class/power_supply/BAT0/power_now ]; then
+      power_mw=$(cat /sys/class/power_supply/BAT0/power_now)
+      power=$((power_mw / 1000000))
+      echo $power
+    else
+      current=$(cat /sys/class/power_supply/BAT0/current_now)
+      voltage=$(cat /sys/class/power_supply/BAT0/voltage_now)
+      power=$(bc <<< "scale=2; $current * $voltage / 1000000000000.0")
+      echo $power
+    fi
     sleep 3
   done
 } | wesplot -t "Power usage" -u "W" -m 0
