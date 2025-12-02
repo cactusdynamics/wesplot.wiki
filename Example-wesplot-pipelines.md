@@ -114,3 +114,16 @@ This also shows off `gawk` merging multiple lines into a single line. Need to mo
   done 
 } | wesplot -t "CPU Freq" -c CPU0 -c CPU1 -c CPU2 -c CPU3 -c CPU4 -c CPU5 -c CPU6 -c CPU7 -c CPU8 -c CPU9 -c CPU10 -c CPU11 -c CPU12 -c CPU13 -c CPU14 -c CPU15 -u MHz
 ```
+
+```
+{
+  while true; do
+    cpupower -c all frequency-info -f \
+      | grep "current CPU frequency" \
+      | gawk -F: '{ print $2 }' \
+      | gawk -F ' ' '{ print $1/1000 }' \
+      | gawk '{line=line " " $0} NR%16==0{print substr(line,2); line=""; fflush(); }'
+    sleep 1
+  done
+} | wesplot -t "CPU Freq" -c CPU0 -c CPU1 -c CPU2 -c CPU3 -c CPU4 -c CPU5 -c CPU6 -c CPU7 -c CPU8 -c CPU9 -c CPU10 -c CPU11 -c CPU12 -c CPU13 -c CPU14 -c CPU15 -u MHz -w 300
+```
